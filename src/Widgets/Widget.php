@@ -2,6 +2,7 @@
 
 namespace Teamnovu\StatamicUnusedAssets\Widgets;
 
+use Statamic\Statamic;
 use Statamic\Widgets\Widget as BaseWidget;
 
 class Widget extends BaseWidget
@@ -34,7 +35,12 @@ class Widget extends BaseWidget
             });
         }
 
-        return view('statamic-unused-assets::widgets.unused-assets', [
+        // Statamic 6 rebuilt the CP with new UI components, so v4/v5 keep the original markup.
+        $view = version_compare(Statamic::version(), '6.0.0', '>=')
+            ? 'statamic-unused-assets::widgets.unused-assets'
+            : 'statamic-unused-assets::widgets.unused-assets-v5';
+
+        return view($view, [
             'assets' => array_slice($assets->all(), 0, $this->config('limit', 5)),
             'amount' => count($assets),
         ]);

@@ -1,46 +1,33 @@
-<div class="card p-0 overflow-hidden h-full">
-    <div class="flex justify-between items-center p-4">
-        <h2>
-            <div class="flex items-center">
-                <div class="h-6 w-6 mr-1 text-gray-800">
-                    @cp_svg('icons/light/assets')
-                </div>
-                <span>{{ __('statamic-unused-assets::unused-assets.title') }}</span>
-            </div>
-        </h2>
-    </div>
-    <div class="content px-4 pb-2">
-        <p>
-            {{ __('statamic-unused-assets::unused-assets.explanation') }}
-        </p>
-        <p class="font-bold">
-            {{ trans_choice('statamic-unused-assets::unused-assets.count', $amount, ['amount' => $amount]) }}.
-        </p>
+<ui-widget title="{{ __('statamic-unused-assets::unused-assets.title') }}" icon="assets">
+    <div class="px-4 py-3 space-y-1">
+        <ui-description>{{ __('statamic-unused-assets::unused-assets.explanation') }}</ui-description>
+        @if ($amount)
+            <p class="font-medium">
+                {{ trans_choice('statamic-unused-assets::unused-assets.count', $amount, ['amount' => $amount]) }}
+            </p>
+        @endif
     </div>
 
     @if ($assets)
-        <table tabindex="0" class="data-table">
-            <tbody tabindex="0">
-    @endif
-    @forelse ($assets as $asset)
-        <tr class="sortable-row outline-none" tabindex="0">
-            <td>
-                <div class="flex items-center w-full">
-                    <div class="little-dot mr-2 bg-orange"></div>
-                    <a class="w-full flex justify-between space-x-2" href="{{ $asset['edit_url'] }}" aria-label="{{ __('statamic-unused-assets::unused-assets.edit') }}">
-                        <span>{{ $asset['title'] }}</span> <span> :{{ $asset['container'] }}</span>
-                    </a>
-                </div>
-            </td>
-            <td class="actions-column"></td>
-        </tr>
-    @empty
-        <div class="content p-4">
-            <p>{{ __('statamic-unused-assets::unused-assets.done') }}</p>
+        <ui-table>
+            <ui-table-rows>
+                @foreach ($assets as $asset)
+                    <ui-table-row>
+                        <ui-table-cell>
+                            <div class="ps-4">
+                                <a v-pre href="{{ $asset['edit_url'] }}" aria-label="{{ __('statamic-unused-assets::unused-assets.edit') }}">{{ $asset['title'] }}</a>
+                            </div>
+                        </ui-table-cell>
+                        <ui-table-cell>
+                            <div v-pre class="pe-4 text-end text-gray-500">{{ $asset['container'] }}</div>
+                        </ui-table-cell>
+                    </ui-table-row>
+                @endforeach
+            </ui-table-rows>
+        </ui-table>
+    @else
+        <div class="px-4 pb-4">
+            <ui-description>{{ __('statamic-unused-assets::unused-assets.done') }}</ui-description>
         </div>
-    @endforelse
-    @if ($assets)
-            </tbody>
-        </table>
     @endif
-</div>
+</ui-widget>
